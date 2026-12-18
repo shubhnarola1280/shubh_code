@@ -1,0 +1,54 @@
+#include<iostream>
+using namespace std;
+class Node{
+    public:
+    int val;
+    Node* next;
+    Node* prev;
+    Node(int data){
+        val  = data;
+        next = NULL;
+        prev = NULL;
+    }
+};
+void Insertio_start(Node* &head, int val){
+     Node* new_node = new Node(val);
+     if(head==NULL){
+        head = new_node;
+        return;
+     }
+     new_node->next = head;
+     head->prev = new_node;
+     head = new_node;
+     return;
+    }
+    void Insertion_end(Node* &tail,int val){
+        Node* new_node = new Node(val);
+        if(tail==NULL){
+            tail = new_node;
+            return;
+        }
+        tail->next = new_node;
+        new_node->prev = tail;
+        tail = new_node;
+        return;
+    }
+void display(Node* head){
+    Node* temp = head;
+    while(temp!=NULL){
+        cout<<temp->val<<" ";
+        temp = temp->next;
+        
+    }
+    cout<<endl;
+}
+int main(){
+       Node* head = NULL;
+       Node* tail = NULL;
+       Insertio_start(head,1);
+       display(head);
+       Insertio_start(head,2);
+       display(head);
+       Insertion_end(tail,3);
+       display(tail);
+}
